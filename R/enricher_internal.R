@@ -26,6 +26,7 @@ enricher_internal <- function(gene,
                               minGSSize=10,
                               maxGSSize=500,
                               qvalueCutoff=0.2,
+                              annotatedOnly=TRUE,
                               USER_DATA){
 
     ## query external ID to Term ID
@@ -104,8 +105,11 @@ enricher_internal <- function(gene,
     M <- M[qTermID]
 
     N <- rep(length(extID), length(M))
+    if (annotatedOnly) {
+      n <- rep(length(qExtID2TermID), length(M))
+    } else {n <- rep(length(gene), length(M))}
     ## n <- rep(length(gene), length(M)) ## those genes that have no annotation should drop.
-    n <- rep(length(qExtID2TermID), length(M))
+    ## n <- rep(length(qExtID2TermID), length(M))
     args.df <- data.frame(numWdrawn=k-1, ## White balls drawn
                           numW=M,        ## White balls
                           numB=N-M,      ## Black balls
