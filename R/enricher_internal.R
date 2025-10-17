@@ -26,7 +26,7 @@ enricher_internal <- function(gene,
                               minGSSize=10,
                               maxGSSize=500,
                               qvalueCutoff=0.2,
-                              annotatedOnly=TRUE,
+                              annotatedOnly=FALSE,
                               USER_DATA){
 
     ## query external ID to Term ID
